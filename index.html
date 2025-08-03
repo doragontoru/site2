@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excellent For You Start - The Collection</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400&display=swap');
+
+        :root {
+            --color-base: #0a0a0a;
+            --color-surface: #121212;
+            --color-primary: #8A2BE2; /* BlueViolet */
+            --color-accent: #FF00FF;  /* Magenta */
+            --color-text: #e0e0e0;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--color-base);
+            color: var(--color-text);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- Header --- */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem 0;
+            z-index: 1000;
+            transition: all 0.4s ease-in-out;
+        }
+
+        .main-header.scrolled {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 1rem 0;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: var(--color-primary);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(to right, rgba(10,10,10,1) 30%, rgba(10,10,10,0.3)), url('IMG/kokomi-naruse-12.jpg');
+            background-size: cover;
+            background-position: center 70%;
+            background-attachment: fixed; /* Parallax effect */
+        }
+
+        .hero-content {
+            max-width: 600px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(3rem, 8vw, 6rem);
+            color: var(--color-text);
+            line-height: 1.1;
+            text-shadow: 0 5px 25px rgba(0,0,0,0.7);
+        }
+
+        .hero h1 .highlight {
+            color: var(--color-primary);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            margin: 1.5rem 0 2.5rem;
+            line-height: 1.7;
+            max-width: 500px;
+        }
+
+        .btn {
+            font-family: var(--font-body);
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            border: 2px solid var(--color-accent);
+            background: transparent;
+            color: var(--color-accent);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn:hover {
+            background: var(--color-accent);
+            color: var(--color-base);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 0, 255, 0.2);
+        }
+
+        /* --- General Section Styling --- */
+        .section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            text-align: center;
+        }
+        .section-title span {
+            color: var(--color-primary);
+        }
+
+        .text-content {
+            max-width: 650px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* --- About Section --- */
+        #about {
+            background-color: var(--color-surface);
+        }
+
+        /* --- Gallery Section --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            height: 450px;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        .gallery-item:hover {
+            transform: translateY(-10px);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- CTA Section --- */
+        #cta {
+            background: var(--color-surface) url('IMG/h_175dxgs00001jp-12.jpg') no-repeat center center/cover;
+            background-attachment: fixed;
+            position: relative;
+        }
+        #cta::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(10, 10, 10, 0.85);
+            z-index: 1;
+        }
+        #cta .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        #cta .section-title {
+            margin-bottom: 2rem;
+        }
+        #cta p {
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+            font-size: 1.1rem;
+        }
+
+        /* --- Footer --- */
+        .main-footer {
+            padding: 3rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            background: #000;
+        }
+
+        /* --- Animations --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s cubic-bezier(0.165, 0.84, 0.44, 1), transform 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero {
+                background-position: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header" id="main-header">
+        <div class="container">
+            <a href="#" class="logo">Excellent<span>Start</span></a>
+            <a href="https://exellentforyoustart.com/" target="_blank" class="btn">Collection</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="reveal">物語の、<span class="highlight">続きを</span>その手に。</h1>
+                    <p class="reveal" style="transition-delay: 0.2s;">ブログでは語り尽くせない、もう一つの世界へようこそ。ここでは、言葉の代わりに、形ある「作品」たちがあなたを待っています。</p>
+                    <div class="reveal" style="transition-delay: 0.4s;">
+                        <a href="#gallery" class="btn">作品を見る</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="container">
+                 <h2 class="section-title reveal"><span>Creator's</span> Voice</h2>
+                 <div class="text-content reveal" style="margin: 2rem auto 0 auto; text-align: center;">
+                    <p>いつも私の言葉に付き合ってくれて、ありがとう。</p>
+                    <p>この場所は、私の頭の中にある景色、心に渦巻く感情を、もっと直接的に表現するために作りました。一つ一つの作品は、ブログの記事と同じ、私のカケラです。見て、触れて、あなたの日常に、私の世界のひとかけらを置いてみませんか。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="section" style="background-color: #000;">
+            <div class="container">
+                <h2 class="section-title reveal">The <span>Collection</span></h2>
+                <p class="text-content reveal" style="margin: 0 auto 4rem auto; text-align: center;">言葉の奥に隠された、感情の結晶。一つ一つに、物語が宿る。</p>
+                <div class="gallery-grid">
+                    <div class="gallery-item reveal">
+                        <img src="IMG/22_kokomi_006.jpg" alt="Artwork 1">
+                    </div>
+                    <div class="gallery-item reveal" style="transition-delay: 0.2s;">
+                        <img src="IMG/1374.jpg" alt="Artwork 2">
+                    </div>
+                    <div class="gallery-item reveal" style="transition-delay: 0.4s;">
+                        <img src="IMG/gaor00106jp-1.jpg" alt="Artwork 3">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="cta" class="section">
+            <div class="container">
+                <h2 class="section-title reveal">世界に一つだけの<span>物語</span>を、<br>あなたの日常に。</h2>
+                <p class="reveal">これらの作品が、あなたの毎日を少しだけ非凡なものに変えることを願って。<br>私の世界観に共鳴してくれたあなたにこそ、届けたい。</p>
+                <a href="https://exellentforyoustart.com/" target="_blank" class="btn reveal">購入サイトへ</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 Excellent For You Start. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const header = document.getElementById('main-header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            revealElements.forEach(el => {
+                revealObserver.observe(el);
+            });
+        });
+    </script>
+
+</body>
+</html>
